@@ -139,11 +139,11 @@ The classic starting point: a timer-driven node publishing on a topic, written a
 
 | Date | Milestone |
 |---|---|
-| 2026-12-02 | Workspace published on GitHub; setup verification script passes with 0 failures, including a headless Gazebo drive test |
-| 2026-12-02 | Started computer vision exercise (OpenCV) |
-| 2026-11-03 | Services with a custom `Add.srv` interface and a TF2 broadcaster |
-| 2026-10-29 | Gazebo Jetbot simulation running; robot driven via `/jetbot/cmd_vel` |
-| 2026-10-15 | First ROS 2 package and publisher node |
+| 2026‑12‑02 | Workspace published on GitHub; setup verification script passes with 0 failures, including a headless Gazebo drive test |
+| 2026‑12‑02 | Started computer vision exercise (OpenCV) |
+| 2026‑11‑03 | Services with a custom `Add.srv` interface and a TF2 broadcaster |
+| 2026‑10‑29 | Gazebo Jetbot simulation running; robot driven via `/jetbot/cmd_vel` |
+| 2026‑10‑15 | First ROS 2 package and publisher node |
 
 ## 📝 Notes
 

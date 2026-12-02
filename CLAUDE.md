@@ -68,7 +68,7 @@ about what is course-provided vs. own work, and pleasant to browse.
 
 After any change to the workspace (new/edited package, exercise, project, note):
 1. Root `README.md`: update the Skills table, the Projects section (status tag, short pitch, Mermaid diagram if it
-   helps), the Learning roadmap checkboxes, the Journal (newest first, absolute dates), the Notes list and the package count.
+   helps), the Learning roadmap checkboxes, the Journal (newest first, dates written with non-breaking hyphens U+2011 so they do not wrap), the Notes list and the package count.
 2. New package: add a `README.md` in the same style as the existing ones (badge line with status, what it does,
    diagram, Run, expected output, "What I learned", back link) and a real `<description>` in `package.xml`.
 3. Mermaid diagrams must render on GitHub: avoid unquoted `:` or `()` in edge labels.
