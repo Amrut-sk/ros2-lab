@@ -10,6 +10,7 @@
 ![Gazebo](https://img.shields.io/badge/Gazebo-Classic_11-F58113)
 ![OpenCV](https://img.shields.io/badge/OpenCV-4-5C3EE8?logo=opencv&logoColor=white)
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-22.04-E95420?logo=ubuntu&logoColor=white)
+![License](https://img.shields.io/badge/License-Apache_2.0-blue)
 [![colcon build](https://github.com/Amrut-sk/ros2-lab/actions/workflows/build.yml/badge.svg)](https://github.com/Amrut-sk/ros2-lab/actions/workflows/build.yml)
 
 [Projects](#-projects--exercises) · [Skills](#-skills-demonstrated) · [Roadmap](#-learning-roadmap) · [Journal](#-journal) · [Run it](#-run-it-yourself)
@@ -188,5 +189,11 @@ scripts/sync.sh      Commit and push in one step
 
 ---
 
-<sub>Course material (`rof_gazebo`, the `rof_ex3` skeleton, exercise 5 images and reference solutions) is provided by the
-FAPS institute at FAU Erlangen-Nürnberg as part of the Robotics Frameworks course. Everything else is my own work.</sub>
+## 📄 License
+
+My own code (`my_first_package`, `my_cliserv_package`, `my_cliserv_package_interfaces`, `my_tf_package`, notes,
+scripts and docs) is licensed under the [Apache License 2.0](LICENSE).
+
+**Course material is excluded** from that license and remains the property of its authors: `rof_gazebo`, `rof_ex3`
+and the images and reference solutions in `exercise-5-practical-application-of-cv` are provided by the FAPS institute
+at FAU Erlangen-Nürnberg for the Robotics Frameworks course.

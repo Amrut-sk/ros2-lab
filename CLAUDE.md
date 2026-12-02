@@ -60,7 +60,6 @@ the dead `/home/robot` line and the leftover `~/test_ws`. Keep the script update
 4. Optional `~/.bashrc` cleanup: remove the dead `/home/robot/...` line 119 and the `~/test_ws` source line (and the
    empty `~/test_ws` folder). Ask the user first.
 5. GitHub: repo https://github.com/Amrut-sk/ros2-lab (public; description, topics, CI badge set).
-6. Package `<license>` fields are still `TODO`; ask the user which license (Apache-2.0 is the ROS convention).
 
 ## Keep GitHub in sync (always)
 The repo's README is the user's public portfolio for recruiters: no separate website. Keep it accurate, honest
@@ -78,6 +77,9 @@ After any change to the workspace (new/edited package, exercise, project, note):
 ## Conventions
 - New packages go in `src/`. Name them by topic (e.g. `nav2_playground`), not `my_*`.
 - Notes: `notes/YYYY-MM-DD-topic.md`, first line `# Title`; link each from the README Notes section.
+- License: Apache-2.0 (root `LICENSE`, unmodified text so GitHub detects it) for the user's own work only. New own
+  packages get `<license>Apache-2.0</license>`; course packages keep their own license field and are listed as excluded
+  in the README License section.
 - Status tags in READMEs: `done`, `in progress`, `planned`.
 - Never commit secrets or large binaries (>10 MB); use Git LFS if meshes grow.
 - Ask before deleting anything outside `build/ install/ log/`.
