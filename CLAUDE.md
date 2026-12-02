@@ -12,7 +12,7 @@ explain commands briefly, show expected output, and keep packages small and focu
   (Course slides use `/home/robot/...` and a wrong `~/ros2_ws/src/install/setup.bash`; ignore those.)
 - VS Code (tar.gz install) lives in `/opt/vscode`; `code` is symlinked into `/usr/local/bin`.
 - AprilTag C library built from source and installed in `/usr/local/lib` (a copy also ships in `/opt/ros/humble`).
-- `gh` CLI is not installed yet; GitHub remote not set up yet (needs the user to run `sudo apt install gh` + `gh auth login`).
+- `gh` 2.4 installed and logged in as Amrut-sk; remote `origin` = https://github.com/Amrut-sk/ros2-lab. Commits use the GitHub no-reply email.
 
 ## Build rules
 - Always run `colcon build --symlink-install` from `~/ros2_ws`, never from `src/`.
@@ -59,8 +59,7 @@ the dead `/home/robot` line and the leftover `~/test_ws`. Keep the script update
 3. Exercise 5: work through the Python CV scripts (try before opening `*_solution.py`).
 4. Optional `~/.bashrc` cleanup: remove the dead `/home/robot/...` line 119 and the `~/test_ws` source line (and the
    empty `~/test_ws` folder). Ask the user first.
-5. GitHub: install `gh`, authenticate, create the repo, push. Then set the repo description + topics (ros2, robotics,
-   gazebo, opencv, cpp) and add the CI status badge to the README badge row. No GitHub Pages site (user's choice).
+5. GitHub: repo https://github.com/Amrut-sk/ros2-lab (public; description, topics, CI badge set).
 6. Package `<license>` fields are still `TODO`; ask the user which license (Apache-2.0 is the ROS convention).
 
 ## Keep GitHub in sync (always)

@@ -10,6 +10,7 @@
 ![Gazebo](https://img.shields.io/badge/Gazebo-Classic_11-F58113)
 ![OpenCV](https://img.shields.io/badge/OpenCV-4-5C3EE8?logo=opencv&logoColor=white)
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-22.04-E95420?logo=ubuntu&logoColor=white)
+[![colcon build](https://github.com/Amrut-sk/ros2-lab/actions/workflows/build.yml/badge.svg)](https://github.com/Amrut-sk/ros2-lab/actions/workflows/build.yml)
 
 [Projects](#-projects--exercises) · [Skills](#-skills-demonstrated) · [Roadmap](#-learning-roadmap) · [Journal](#-journal) · [Run it](#-run-it-yourself)
 
