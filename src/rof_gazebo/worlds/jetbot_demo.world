@@ -1,0 +1,174 @@
+<?xml version="1.0"?>
+  <sdf version="1.7">
+    <world name="default">
+
+      <!-- configure world -->
+      <scene>
+        <shadows>0</shadows>
+      </scene>
+
+
+      <!-- load models -->
+      <include>
+        <uri>model://ground_plane</uri>
+      </include>
+
+      <include>
+        <uri>model://asphalt_plane</uri>
+      </include>
+
+      <include>
+        <uri>model://sun</uri>
+      </include>
+      
+      <include>
+        <uri>model://ceiling_camera</uri>
+        <pose>-2.0 3.0 3.0 1.57 1.57 3.14</pose>
+        <static>true</static>
+      </include>
+      
+      <model name="wall_left">
+        <pose>0.6 4.0 0.5 0 0 0</pose>
+        <static>true</static>
+        <link name="link">
+          <collision name="collision">
+            <geometry>
+              <box>
+                <size>7.5 0.2 1.0</size>
+              </box>
+            </geometry>
+          </collision>
+          <visual name="visual">
+            <cast_shadows>true</cast_shadows>
+            <geometry>
+              <box>
+                <size>7.5 0.2 1.0</size>
+              </box>
+            </geometry>
+            <material>
+            </material>
+          </visual>
+        </link>
+      </model>
+
+      <model name="wall_front_1">
+        <pose>4.4 2.9 0.5 0 0 0</pose>
+        <static>true</static>
+        <link name="link">
+          <collision name="collision">
+            <geometry>
+              <box>
+                <size>0.2 2.4 1.0</size>
+              </box>
+            </geometry>
+          </collision>
+          <visual name="visual">
+            <cast_shadows>true</cast_shadows>
+            <geometry>
+              <box>
+                <size>0.2 2.4 1.0</size>
+              </box>
+            </geometry>
+            <material>
+            </material>
+          </visual>
+        </link>
+      </model>
+
+      <model name="wall_front_2">
+        <pose>4.4 -6.5 0.5 0 0 0</pose>
+        <static>true</static>
+        <link name="link">
+          <collision name="collision">
+            <geometry>
+              <box>
+                <size>0.2 1.5 1.0</size>
+              </box>
+            </geometry>
+          </collision>
+          <visual name="visual">
+            <cast_shadows>true</cast_shadows>
+            <geometry>
+              <box>
+                <size>0.2 1.5 1.0</size>
+              </box>
+            </geometry>
+            <material>
+            </material>
+          </visual>
+        </link>
+      </model>
+
+      <model name="wall_right">
+        <pose>3.3 -7.3 0.5 0 0 0</pose>
+        <static>true</static>
+        <link name="link">
+          <collision name="collision">
+            <geometry>
+              <box>
+                <size>2.4 0.2 1.0</size>
+              </box>
+            </geometry>
+          </collision>
+          <visual name="visual">
+            <cast_shadows>true</cast_shadows>
+            <geometry>
+              <box>
+                <size>2.4 0.2 1.0</size>
+              </box>
+            </geometry>
+            <material>
+            </material>
+          </visual>
+        </link>
+      </model>
+
+      <include>
+        <uri>model://big_box_wide</uri>
+        <static>true</static>
+        <pose>4.9 0.7 0.75 0.0 0.0 0.0</pose>
+        <name>big_box_1</name>
+      </include>
+
+      <include>
+        <uri>model://big_box_wide</uri>
+        <static>true</static>
+        <pose>4.9 -2.2 0.75 0.0 0.0 0.0</pose>
+        <name>big_box_2</name>
+      </include>
+  
+      <include>
+        <uri>model://big_box_narrow</uri>
+        <static>true</static>
+        <pose>4.9 -1.06 0.75 0.0 0.0 0.0</pose>
+        <name>big_box_3</name>
+      </include>
+
+      <include>
+        <uri>model://big_box_narrow</uri>
+        <static>true</static>
+        <pose>4.9 -4.5 0.75 0.0 0.0 0.0</pose>
+        <name>big_box_4</name>
+      </include>
+
+      
+      <include>
+        <uri>model://apriltag_id_1</uri>
+        <pose>4.3 3.0 0.4 0 1.57 0</pose>
+        <static>true</static>
+      </include>
+      
+      <include>
+        <uri>model://apriltag_id_2</uri>
+        <pose>3.75 -7.2 0.4 0 1.57 1.57</pose>
+        <static>true</static>
+      </include>
+      
+      <include>
+        <uri>model://jetbot</uri>
+        <pose>-3.0 3.0 0.325 0 -0 0</pose>
+      </include>
+
+
+    </world>
+  </sdf>

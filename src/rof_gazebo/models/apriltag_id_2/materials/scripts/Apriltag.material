@@ -1,0 +1,17 @@
+material apriltag_id_2
+{
+  technique
+  {
+    pass
+    {
+      lighting off
+      texture_unit
+      {
+        texture apriltag_id_2.png
+        filtering none none none
+        scale 1.0 1.0
+      }
+    }
+  }
+}
+
