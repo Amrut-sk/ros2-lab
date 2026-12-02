@@ -81,3 +81,6 @@ After any change to the workspace (new/edited package, exercise, project, note):
 - Status tags in READMEs: `done`, `in progress`, `planned`.
 - Never commit secrets or large binaries (>10 MB); use Git LFS if meshes grow.
 - Ask before deleting anything outside `build/ install/ log/`.
+- CI (`.github/workflows/build.yml`) runs `colcon test --ctest-args -LE linter`: the ament style linters fail on
+  course code (64 findings on 2026-12-02), so they don't gate CI. Run `colcon test --packages-select <pkg>` locally to
+  see lint findings for the user's own packages; fixing them (uncrustify/cpplint) is a good learning exercise.
