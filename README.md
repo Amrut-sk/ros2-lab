@@ -43,7 +43,7 @@ Every package has its own README explaining what it does, how to run it, and wha
 | **ROS 2 core** | Nodes, publishers, timers, services, custom interfaces | [`my_first_package`](src/my_first_package), [`my_cliserv_package`](src/my_cliserv_package) |
 | **Interfaces** | Defined and generated a custom `.srv` with `rosidl` | [`my_cliserv_package_interfaces`](src/my_cliserv_package_interfaces) |
 | **Coordinate frames** | TF2 broadcasting, quaternions from roll/pitch/yaw, time-varying transforms | [`my_tf_package`](src/my_tf_package) |
-| **Mobile robot control** | `cmd_vel` control from odometry, range sensors and TF lookups | [`rof_ex3`](src/rof_ex3) |
+| **Mobile robot control** | Ran and studied the course's `cmd_vel` controller (TF lookups, range sensors); writing my own odometry + laser controller for the Ex 3 homework *(in progress)* | [`rof_ex3`](src/rof_ex3) |
 | **Simulation** | Gazebo worlds, SDF models, diff-drive plugin, headless testing | [`rof_gazebo`](src/rof_gazebo), [`verify_setup.sh`](verify_setup.sh) |
 | **Computer vision** | Colour spaces, thresholding, perspective transforms with OpenCV | [`exercise-5`](src/exercise-5-practical-application-of-cv) |
 | **Tooling** | colcon, rosdep, `ros2` CLI introspection, RViz2, Bash automation | [`verify_setup.sh`](verify_setup.sh), [`scripts/`](scripts) |
@@ -72,9 +72,10 @@ flowchart LR
     N2 -- /jetbot/cmd_vel --> J
 ```
 
-- **simple_robot_control**: looks up the robot pose through TF and drives exactly 1 m, then stops.
-- **advanced_robot_control**: drives along a row of boxes without collisions and measures their position
-  and width from the side range sensor and odometry *(homework, in progress)*.
+- **simple_robot_control** *(course-provided)*: looks up the robot pose through TF and drives exactly 1 m, then stops.
+- **advanced_robot_control** *(my homework, in progress)*: the goal is to drive along a row of boxes without
+  collisions and measure each box's position and width from the side range sensor and odometry. I'm writing it
+  myself, starting from the course's empty skeleton.
 
 → [`src/rof_ex3`](src/rof_ex3) · worlds and models in [`src/rof_gazebo`](src/rof_gazebo)
 

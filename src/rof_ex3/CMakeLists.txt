@@ -29,6 +29,7 @@ find_package(geometry_msgs REQUIRED)
 find_package(nav_msgs REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(tf2_ros REQUIRED)
+find_package(tf2_geometry_msgs REQUIRED)
 
 add_executable(simple_robot_control src/simple_robot_control.cpp)
 
@@ -50,6 +51,7 @@ ament_target_dependencies(advanced_robot_control
     nav_msgs
     geometry_msgs
     tf2_ros
+    tf2_geometry_msgs
 )
 
 if(BUILD_TESTING)

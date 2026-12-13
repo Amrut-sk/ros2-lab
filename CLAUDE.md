@@ -29,7 +29,11 @@ explain commands briefly, show expected output, and keep packages small and focu
 - `my_cliserv_package`: `server_node` and `client_node` for service `/add_two_ints`. Test: `client_node 3 4` -> `Sum: 7`.
 - `rof_gazebo`: course package with models, worlds (`jetbot_demo.world`, `jetbot_homework.world`), launch, urdf.
 - `rof_ex3`: course package with `simple_robot_control` (uses TF `map` -> `tag36h11:0`, drives 1 m, reads laser)
-  and `advanced_robot_control` (homework skeleton; also in `~/Downloads/EU_03_Homework_Code/`).
+  and `advanced_robot_control` (empty homework skeleton from `~/Downloads/EU_03_Homework_Code/`, swapped in 2026-12-13;
+  added `tf2_geometry_msgs` dependency so it builds). The course's full sample solution that originally shipped in
+  `rof_ex3.zip` is in `~/ros2_ws_backups/rof_ex3_course_solution/`: do NOT copy from it or show it while the user does
+  the homework; compare only after their own attempt, if they ask. `jetbot_homework.world` in `rof_gazebo` differs from
+  the 2023 one in the homework zip (left as is).
 - PENDING from the professor via StudOn: `apriltag_msgs`, `apriltag_ros`. Until they are in `src/`, AprilTag detection
   (`ros2 launch apriltag_ros tag_36h11_all.launch.py`) and a working `simple_robot_control` do not work.
 - Not a ROS package: `src/exercise-5-practical-application-of-cv` (originally cloned from git.faps.uni-erlangen.de;
@@ -48,7 +52,7 @@ explain commands briefly, show expected output, and keep packages small and focu
 
 ## Verification
 `bash verify_setup.sh` (add `--sim` for a headless Gazebo drive test) prints PASS/FAIL/WARN for the whole setup;
-exit code = number of FAILs. Last run 2026-12-02: 0 FAIL; WARNs only for the pending AprilTag ROS packages,
+exit code = number of FAILs. Last run 2026-12-12 (after system update, NVIDIA 595.112, RTX 5060 laptop GPU): 0 FAIL; WARNs only for the pending AprilTag ROS packages,
 the dead `/home/robot` line and the leftover `~/test_ws`. Keep the script updated when the setup changes.
 
 ## Open items
@@ -61,18 +65,24 @@ the dead `/home/robot` line and the leftover `~/test_ws`. Keep the script update
    empty `~/test_ws` folder). Ask the user first.
 5. GitHub: repo https://github.com/Amrut-sk/ros2-lab (public; description, topics, CI badge set).
 
-## Keep GitHub in sync (always)
+## Workflow: local first, GitHub second
+The user practises and tests everything locally; GitHub is the backup + public portfolio, updated only when work is ready.
+- Work, build and test locally. Do not push half-done attempts.
+- Commit locally at working save points (ask or offer; small, clear messages). Local commits are fine for in-progress work.
+- Push only when the user says so, or offer to push when a task/milestone is done and working.
+- Before pushing, update the README as below so the public page matches what is pushed.
+
 The repo's README is the user's public portfolio for recruiters: no separate website. Keep it accurate, honest
 about what is course-provided vs. own work, and pleasant to browse.
 
-After any change to the workspace (new/edited package, exercise, project, note):
+Before each push (new/edited package, exercise, project, note):
 1. Root `README.md`: update the Skills table, the Projects section (status tag, short pitch, Mermaid diagram if it
    helps), the Learning roadmap checkboxes, the Journal (newest first, dates written with non-breaking hyphens U+2011 so they do not wrap), the Notes list and the package count.
 2. New package: add a `README.md` in the same style as the existing ones (badge line with status, what it does,
    diagram, Run, expected output, "What I learned", back link) and a real `<description>` in `package.xml`.
 3. Mermaid diagrams must render on GitHub: avoid unquoted `:` or `()` in edge labels.
 4. Build-check touched packages: `colcon build --symlink-install --packages-select <pkg>` (from `~/ros2_ws`).
-5. Commit with a clear message and push: `scripts/sync.sh "<message>"`.
+5. Commit with a clear message and push: `scripts/sync.sh "<message>"` (only when the user wants it pushed).
 
 ## Conventions
 - New packages go in `src/`. Name them by topic (e.g. `nav2_playground`), not `my_*`.

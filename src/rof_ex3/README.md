@@ -3,7 +3,8 @@
 `C++` · `rclcpp` · `tf2_ros` · `nav_msgs` · `sensor_msgs` · **Status: in progress**
 
 Control nodes for a differential-drive **Jetbot** in Gazebo (worlds and models in [`rof_gazebo`](../rof_gazebo)).
-The package and `simple_robot_control` are course-provided; the `advanced_robot_control` homework is my work.
+The package, `simple_robot_control` and the empty `advanced_robot_control` skeleton are course-provided.
+Implementing `advanced_robot_control` is my homework, in progress.
 
 ```mermaid
 flowchart LR
@@ -22,7 +23,7 @@ flowchart LR
 | Node | What it does | Status |
 |---|---|---|
 | `simple_robot_control` | Gets the robot pose from the AprilTag via TF, drives 1 m forward, then stops. Logs the front range sensor. | Waiting on `apriltag_ros` (from the course) |
-| `advanced_robot_control` | Drives along a row of boxes without collisions; detects each box's position and width from the side range sensor and odometry. | Homework, in progress |
+| `advanced_robot_control` | **Goal:** drive along a row of boxes without collisions and detect each box's position and width from the side range sensor and odometry. | My homework, in progress (starting from the course skeleton) |
 
 ## Run
 
@@ -38,7 +39,8 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -r cmd_vel:=/jet
 ## What I learned so far
 
 - Robot topics are namespaced (`/jetbot/cmd_vel`, not `/cmd_vel`); `ros2 topic list` first, assumptions second.
-- Using a `tf2_ros::Buffer` + `TransformListener` to look up poses, and handling `TransformException` when a frame isn't there yet.
-- Converting odometry quaternions to yaw with `tf2::Matrix3x3::getRPY`.
+- From reading `simple_robot_control`: a `tf2_ros::Buffer` + `TransformListener` looks up poses, and
+  `TransformException` has to be handled while a frame isn't published yet.
+- Declaring a dependency (`tf2_geometry_msgs`) in both `package.xml` and `CMakeLists.txt`; the header alone isn't enough.
 
 [← Back to overview](../../README.md)
