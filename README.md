@@ -23,7 +23,7 @@
 
 This is my working ROS 2 workspace: everything I build while learning robotics software, kept in one place and
 in a state where it **builds and runs**. It started with the *Robotics Frameworks* course at
-**FAU Erlangen-Nürnberg (FAPS, WS 2026/27)** and grows with my own experiments and projects.
+**FAU Erlangen-Nürnberg** and grows with my own experiments and projects.
 
 Every package has its own README explaining what it does, how to run it, and what I learned building it.
 
