@@ -29,8 +29,8 @@ explain commands briefly, show expected output, and keep packages small and focu
 - `my_cliserv_package`: `server_node` and `client_node` for service `/add_two_ints`. Test: `client_node 3 4` -> `Sum: 7`.
 - `rof_gazebo`: course package with models, worlds (`jetbot_demo.world`, `jetbot_homework.world`), launch, urdf.
 - `rof_ex3`: course package with `simple_robot_control` (uses TF `map` -> `tag36h11:0`, drives 1 m, reads laser)
-  and `advanced_robot_control` (empty homework skeleton from `~/Downloads/EU_03_Homework_Code/`, swapped in 2026-12-13;
-  added `tf2_geometry_msgs` dependency so it builds). The course's full sample solution that originally shipped in
+  and `advanced_robot_control` (the user's homework implementation, built on the empty course skeleton from
+  `~/Downloads/EU_03_Homework_Code/`; `tf2_geometry_msgs` dependency added so it builds). The course's full sample solution that originally shipped in
   `rof_ex3.zip` is in `~/ros2_ws_backups/rof_ex3_course_solution/`: do NOT copy from it or show it while the user does
   the homework; compare only after their own attempt, if they ask. `jetbot_homework.world` in `rof_gazebo` differs from
   the 2023 one in the homework zip (left as is).
@@ -58,8 +58,10 @@ the dead `/home/robot` line and the leftover `~/test_ws`. Keep the script update
 ## Open items
 1. Obtain `apriltag_msgs` and `apriltag_ros` from StudOn, put in `src/`, run
    `colcon build --symlink-install --packages-select apriltag_msgs apriltag_ros`, then do exercise 3 slides 27-33.
-2. Exercise 3 homework (slide 34): collision-free navigation, detect position and width of boxes using
-   `/jetbot/laser_front`, `/jetbot/laser_side`, camera, odometry. Details on StudOn.
+2. DONE 2026-12-13: Exercise 3 homework (`advanced_robot_control`). Drives `jetbot_homework.world` autonomously and
+   reports all 4 boxes within 1 cm (x 4.9; y 0.7/-1.06/-2.2/-4.5; widths 1.0/0.8/1.0/0.8). Side laser is 0.25 m ahead
+   of the odometry point (`sensor_offset_`); box x is averaged over all readings. Written with Claude's help; the README
+   credits say so.
 3. Exercise 5: work through the Python CV scripts (try before opening `*_solution.py`).
 4. Optional `~/.bashrc` cleanup: remove the dead `/home/robot/...` line 119 and the `~/test_ws` source line (and the
    empty `~/test_ws` folder). Ask the user first.

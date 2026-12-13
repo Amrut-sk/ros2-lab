@@ -43,7 +43,7 @@ Every package has its own README explaining what it does, how to run it, and wha
 | **ROS 2 core** | Nodes, publishers, timers, services, custom interfaces | [`my_first_package`](src/my_first_package), [`my_cliserv_package`](src/my_cliserv_package) |
 | **Interfaces** | Defined and generated a custom `.srv` with `rosidl` | [`my_cliserv_package_interfaces`](src/my_cliserv_package_interfaces) |
 | **Coordinate frames** | TF2 broadcasting, quaternions from roll/pitch/yaw, time-varying transforms | [`my_tf_package`](src/my_tf_package) |
-| **Mobile robot control** | Ran and studied the course's `cmd_vel` controller (TF lookups, range sensors); writing my own odometry + laser controller for the Ex 3 homework *(in progress)* | [`rof_ex3`](src/rof_ex3) |
+| **Mobile robot control** | Autonomous `cmd_vel` controller: state machine, proportional heading control, odometry and range sensors; measures box position and width to within 1 cm | [`rof_ex3`](src/rof_ex3) |
 | **Simulation** | Gazebo worlds, SDF models, diff-drive plugin, headless testing | [`rof_gazebo`](src/rof_gazebo), [`verify_setup.sh`](verify_setup.sh) |
 | **Computer vision** | Colour spaces, thresholding, perspective transforms with OpenCV | [`exercise-5`](src/exercise-5-practical-application-of-cv) |
 | **Tooling** | colcon, rosdep, `ros2` CLI introspection, RViz2, Bash automation | [`verify_setup.sh`](verify_setup.sh), [`scripts/`](scripts) |
@@ -52,30 +52,43 @@ Every package has its own README explaining what it does, how to run it, and wha
 
 ## 🚀 Projects & exercises
 
-### 🚗 Jetbot autonomous control: Gazebo simulation &nbsp; `in progress`
+### 🚗 Jetbot box inspection: autonomous driving in Gazebo &nbsp; `done`
 
-A small differential-drive robot in a simulated warehouse world. It localises itself from an
-**AprilTag seen by a ceiling camera** and drives using its odometry and two range sensors.
+A differential-drive Jetbot drives through a simulated warehouse **on its own**: along a wall, a 90° turn, then past a
+row of load carriers, without touching anything. While passing, it **measures the position and width of every box**
+using only odometry and two single-beam range sensors.
 
 ```mermaid
-flowchart LR
-    subgraph Gazebo["Gazebo Classic"]
-        J[Jetbot<br/>diff-drive]
-        C[Ceiling camera]
-    end
-    C -- /ceiling_camera/image_raw --> A[apriltag_ros]
-    A -- "TF: map → tag36h11:0" --> N[simple_robot_control]
-    J -- /jetbot/laser_front --> N
-    J -- /jetbot/odom --> N2[advanced_robot_control]
-    J -- /jetbot/laser_side --> N2
-    N -- /jetbot/cmd_vel --> J
-    N2 -- /jetbot/cmd_vel --> J
+stateDiagram-v2
+    direction LR
+    [*] --> DriveToWall
+    DriveToWall --> TurnRight: front laser below 0.8 m
+    TurnRight --> DriveAlongBoxes: heading reaches -90°
+    DriveAlongBoxes --> Stopped: front laser below 0.8 m
+    Stopped --> [*]
+    state DriveAlongBoxes {
+        direction LR
+        Gap --> PassingBox: side laser below 1.5 m
+        PassingBox --> Gap: side laser out of range, report box
+    }
 ```
 
-- **simple_robot_control** *(course-provided)*: looks up the robot pose through TF and drives exactly 1 m, then stops.
-- **advanced_robot_control** *(my homework, in progress)*: the goal is to drive along a row of boxes without
-  collisions and measure each box's position and width from the side range sensor and odometry. I'm writing it
-  myself, starting from the course's empty skeleton.
+| Box | Measured centre (x, y) | Width | Ground truth |
+|---|---|---|---|
+| 1 | 4.90, 0.70 m | 1.00 m | 4.9, 0.7 · 1.0 ✅ |
+| 2 | 4.90, −1.06 m | 0.80 m | 4.9, −1.06 · 0.8 ✅ |
+| 3 | 4.90, −2.20 m | 1.00 m | 4.9, −2.2 · 1.0 ✅ |
+| 4 | 4.89, −4.50 m | 0.80 m | 4.9, −4.5 · 0.8 ✅ |
+
+All results within 1 cm of the positions in the world file. Getting there took two fixes found by testing: correcting
+for the side laser being mounted 0.25 m ahead of the robot centre (every y was off by exactly that), and averaging all
+readings along a box instead of trusting the first one (one box was 18 cm off after a narrow gap).
+
+**Techniques:** odometry and quaternion-to-yaw conversion · range-sensor validity filtering · state machine ·
+proportional heading control · two-state edge detection · sensor-offset correction · averaging noisy readings.
+
+Built on the course's homework skeleton; I implemented the controller with AI pair-programming help (Claude) and
+tested and tuned it in simulation.
 
 → [`src/rof_ex3`](src/rof_ex3) · worlds and models in [`src/rof_gazebo`](src/rof_gazebo)
 
@@ -128,7 +141,7 @@ The classic starting point: a timer-driven node publishing on a topic, written a
 - [x] TF2 coordinate frames
 - [x] Gazebo simulation and robot teleoperation
 - [ ] AprilTag localisation (`apriltag_ros`)
-- [ ] Autonomous box detection and collision-free navigation (Ex 3 homework)
+- [x] Autonomous box detection and collision-free navigation (Ex 3 homework)
 - [ ] Computer vision with OpenCV (Ex 5)
 - [ ] Launch files and parameters for my own packages
 - [ ] Actions
@@ -141,6 +154,7 @@ The classic starting point: a timer-driven node publishing on a topic, written a
 
 | Date | Milestone |
 |---|---|
+| 2026‑12‑13 | Ex 3 homework done: Jetbot drives the course autonomously and measures all 4 boxes to within 1 cm |
 | 2026‑12‑02 | Workspace published on GitHub; setup verification script passes with 0 failures, including a headless Gazebo drive test |
 | 2026‑12‑02 | Started computer vision exercise (OpenCV) |
 | 2026‑11‑03 | Services with a custom `Add.srv` interface and a TF2 broadcaster |

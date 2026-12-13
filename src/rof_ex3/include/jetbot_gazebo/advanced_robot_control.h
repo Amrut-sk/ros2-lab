@@ -31,6 +31,10 @@ private:
   /// current orientation of the robot
   double current_theta_ = 0.0;
 
+  double face_x_sum_ = 0.0;   // sum of measured box-face x positions while passing a box
+  int face_x_count_ = 0;      // how many readings went into that sum
+  const double sensor_offset_ = 0.25;  // side laser sits 0.25 m ahead of the robot centre
+
   /// aktueller Abstand des vorderen Lidar in Meter
   float current_distance_front_ = 100.0;
 
